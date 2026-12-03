@@ -1,0 +1,931 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shane Lee Glass</title>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<style>:root{color-scheme:dark}</style>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&amp;family=Geist+Mono:wght@400;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090B}
+a{color:#F2F3F5}a:hover{color:#8DB6FF}
+::selection{background:#8DB6FF;color:#09090B}
+.lg-nav{isolation:isolate;border-radius:999px}
+.lg-bend,.lg-face,.lg-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.lg-bend{z-index:0;overflow:hidden;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);filter:url(#lg-bend)}
+.lg-face{z-index:1;background:rgba(255,255,255,0.06);box-shadow:0 4px 4px rgba(0,0,0,0.15),0 0 12px rgba(0,0,0,0.08),0 0 26px rgba(255,255,255,0.08),0 18px 40px -16px rgba(0,0,0,0.6)}
+.lg-edge{z-index:2;box-shadow:inset 3px 3px 0.5px -3.5px rgba(255,255,255,0.09),inset -3px -3px 0.5px -3.5px rgba(255,255,255,0.85),inset 1px 1px 1px -0.5px rgba(255,255,255,0.6),inset -1px -1px 1px -0.5px rgba(255,255,255,0.6),inset 0 0 6px 6px rgba(255,255,255,0.12),inset 0 0 2px 2px rgba(255,255,255,0.06)}
+.lg-drop{position:absolute;top:6px;bottom:6px;left:6px;width:0;border-radius:999px;z-index:3;background:rgba(255,255,255,0.10);box-shadow:inset 2px 2px 0.5px -2.5px rgba(255,255,255,0.3),inset -2px -2px 0.5px -2.5px rgba(255,255,255,0.9),inset 1px 1px 1px -0.5px rgba(255,255,255,0.55),inset -1px -1px 1px -0.5px rgba(255,255,255,0.45),inset 0 0 6px 4px rgba(255,255,255,0.10),0 6px 14px -6px rgba(0,0,0,0.5)}
+.lg-btn{position:relative;isolation:isolate;border-radius:999px;color:#F7F8FA!important;transition:transform .3s cubic-bezier(.2,.7,0,1)}
+.lg-btn:hover{transform:scale(1.04)}
+.lg-btn>.lg-label{position:relative;z-index:4;display:inline-flex;align-items:center;gap:10px}
+.lg-link{position:relative;z-index:4;display:inline-flex;align-items:center;min-height:24px;padding:10px 18px;border-radius:999px;text-decoration:none;color:#15161A;white-space:nowrap;transition:color .5s}
+.is-dark .lg-link{color:#F2F3F5}
+.lg-face{transition:background .5s}
+.lg-nav .lg-face{background:rgba(255,255,255,0.32)}
+.is-dark .lg-nav .lg-face{background:rgba(255,255,255,0.06)}
+.l-hero a.l-meta{color:#3B3F48;text-decoration:none}
+.l-hero a.l-meta:hover{color:#2F5BEA}
+#l-top h1,.l-intro p,.l-intro>span,.l-hero a.l-meta,.l-hero .l-place{transition:color .6s}
+.l-cta{transition:background .6s,color .6s}
+.lg-link:focus-visible{outline:2px solid #8DB6FF;outline-offset:2px}
+@media (max-width: 520px){.lg-link{padding:10px 12px}}
+@keyframes l-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.l-track{display:flex;gap:56px;width:max-content;animation:l-marquee 40s linear infinite}
+.l-card{transition:border-color .3s, background .3s}
+.l-card:hover{border-color:rgba(141,182,255,.5);background:rgba(255,255,255,.04)}
+@media (prefers-reduced-motion: reduce){.l-track{animation:none}}
+
+html,body{overflow-x:clip}
+@media (max-width: 720px){a.l-card>span:first-child{aspect-ratio:4/3!important}.l-card .win{left:6%!important;right:6%!important}}
+@media (max-width: 720px){[style*="grid-column: span 2"]{grid-column:auto!important}}
+</style>
+<template id="tpl">
+<div style="position: relative; isolation: isolate; background: #09090B; color: #F2F3F5; font-family: 'Onest', sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh">
+<div aria-hidden="true" class="l-ambient" style="position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">
+<div class="l-blob" style="left: -12%; top: 30%; width: 55vw; height: 55vw; background: rgba(62,104,214,0.22)"></div>
+<div class="l-blob" style="right: -18%; top: 55%; width: 60vw; height: 60vw; background: rgba(47,138,168,0.16)"></div>
+<div class="l-blob" style="left: 30%; top: 85%; width: 40vw; height: 40vw; background: rgba(141,182,255,0.12)"></div>
+<div class="l-grain" style="position: absolute; inset: 0"></div>
+</div>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><filter id="lg-bend" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="1" seed="4" result="turb"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="turb" scale="90" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs></svg>
+<nav class="lg-nav" style="position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 50; display: flex; gap: 2px; padding: 6px; border-radius: 999px; font-size: 14px; font-weight: 500">
+<span class="lg-bend" aria-hidden="true"></span><span class="lg-face" aria-hidden="true"></span><span class="lg-edge" aria-hidden="true"></span>
+<span class="lg-drop" aria-hidden="true"></span>
+<a href="#l-top" class="lg-link">Shane Lee</a>
+<a href="#l-work" class="lg-link">Work</a>
+<a href="#l-about" class="lg-link">About</a>
+<a href="mailto:shaneslee18@icloud.com" class="lg-link">Contact</a>
+</nav>
+
+<section id="l-top" class="l-hero" style="position: relative; padding: 96px 32px 40px; overflow: hidden; background: #E8E9EC; color: #15161A">
+<div style="position: relative; max-width: 1376px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; font-size: 14px; font-weight: 500">
+<span style="display: flex; flex-wrap: wrap; gap: 12px 40px"><a class="l-meta" href="mailto:shaneslee18@icloud.com">Email</a><a class="l-meta" href="https://www.linkedin.com/in/shane-sebastian-lee/">LinkedIn</a><a class="l-meta" href="https://github.com/shaaaaneeee">GitHub</a></span>
+<span class="l-place" style="color: #3B3F48">Singapore, 2026</span>
+</div>
+<div class="l-stage" style="position: relative; max-width: 1376px; margin: 24px auto 0; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div class="l-intro" style="position: relative; z-index: 3; flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 18px; padding-bottom: 16vw">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #4A4E57"><span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2F5BEA; margin-right: 8px"></span>Open to internships · 2027</span>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #2A2D34">Computer engineer in Singapore. I build full-stack products, AI tooling and the occasional machine that opens doors.</p>
+<a href="#l-work" class="l-cta" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; background: #15161A; color: #F2F3F5; text-decoration: none; font-weight: 500">See work <span aria-hidden="true">↓</span></a>
+</div>
+<div class="l-port" style="position: relative; flex: 0 1 min(680px, 62vh); max-width: 100%; aspect-ratio: 1680 / 1671; margin-right: 4%">
+<img class="l-port-img" src="img/binary_portrait.png" alt="Portrait of Shane Lee drawn in binary digits" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<canvas class="l-bin" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+<h1 style="position: relative; z-index: 2; max-width: 1376px; margin: -0.7em auto 0; font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(64px, 15.5vw, 248px); line-height: 0.9; letter-spacing: -0.02em; color: #15161A; text-align: center; pointer-events: none">Shane Lee</h1>
+</section>
+
+<div style="position: relative; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 20px 0; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 13px; color: #A7ABB4">
+<div class="l-track"><span>Python</span><span>TypeScript</span><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Raspberry Pi</span><span>OpenCV</span><span>Hugging Face</span><span>Python</span><span>TypeScript</span><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Raspberry Pi</span><span>OpenCV</span><span>Hugging Face</span></div>
+</div>
+
+<section id="l-work" style="max-width: 1240px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 260px">
+<h2 style="margin: 0 0 12px; font-weight: 500; font-size: 44px; letter-spacing: -0.035em">Selected work</h2>
+<p style="margin: 0; color: #A7ABB4; max-width: 30ch">Things I've built and shipped since 2024. Each one is live or on GitHub.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="5">
+<a href="{{p.href}}" class="l-card" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding: 12px 12px 28px; border-radius: 24px; border: 1px solid #23252B; background: rgba(255,255,255,0.02); text-decoration: none">
+<span style="flex: 1 1 100%; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: {{p.bg}}; color: {{p.fg}}">
+<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{ true }}"><span class="win" style="position: absolute; left: 10%; right: 10%; top: 9%; display: block; border-radius: 12px; overflow: hidden; background: #0F0F10; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.12)"><span style="display: flex; gap: 5px; padding: 8px 10px; background: #1D1D20"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5F57"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #28C840"></span></span><img src="{{p.img}}" alt="{{p.alt}}" style="display: block; width: 100%; height: auto"></span></sc-if>
+<sc-if value="{{p.hasFlow}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 32px; background: radial-gradient(60% 80% at 50% 50%, rgba(141,182,255,0.12), transparent)"><span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px"><sc-for list="{{p.flow}}" as="s" hint-placeholder-count="4"><span style="padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); font-family: 'Geist Mono', monospace; font-size: 12px; color: #E4E6EA">{{s.label}}</span><sc-if value="{{s.more}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #8DB6FF">→</span></sc-if></sc-for></span></span></sc-if>
+</span>
+<span style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 0 16px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A7ABB4">{{p.year}} · {{p.kind}}</span>
+<span style="font-weight: 500; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em">{{p.name}}</span>
+<span style="color: #C3C6CD; max-width: 48ch">{{p.desc}}</span>
+</span>
+<span style="display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 16px">
+<span style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #C3C6CD">{{p.stack}}</span>
+<span style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #33363E; display: flex; align-items: center; justify-content: center; color: {{accent}}">↗</span>
+</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="l-about" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="grid-column: span 2; min-width: 0; padding: 32px; border-radius: 20px; background: #121317; border: 1px solid #23252B; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A7ABB4">Now</span>
+<p style="margin: 0; font-size: 26px; line-height: 1.25; letter-spacing: -0.02em">Software engineering intern at Synapxe, rebuilding a healthtech research prototype into a React and FastAPI service.</p>
+</div>
+<div style="padding: 32px; border-radius: 20px; background: #121317; border: 1px solid #23252B; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A7ABB4">GovTech AI CTF</span><span style="font-weight: 500; font-size: 56px; letter-spacing: -0.04em; line-height: 1">Top 10</span></div>
+<div style="padding: 32px; border-radius: 20px; background: #121317; border: 1px solid #23252B; display: flex; flex-direction: column; justify-content: space-between; gap: 32px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A7ABB4">Certified</span><span style="font-size: 18px">AWS · Docker · Kubernetes</span></div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 40px; border-top: 1px solid #1E1F24; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<a href="mailto:shaneslee18@icloud.com" style="font-weight: 500; font-size: clamp(36px, 6vw, 88px); letter-spacing: -0.045em; line-height: 0.95; text-decoration: none">shaneslee18<span style="color: #6E727C">@icloud.com</span></a>
+<span style="display: flex; gap: 20px; font-size: 14px"><a href="https://github.com/shaaaaneeee">GitHub</a><a href="https://www.linkedin.com/in/shane-sebastian-lee/">LinkedIn</a></span>
+</footer>
+
+</div>
+</template>
+<div id="root"></div>
+<script>
+
+class DCLogic { constructor(props) { this.props = props || {}; this.state = {}; } setState() {} forceUpdate() {} }
+class Component extends DCLogic {
+  renderVals() {
+    const flow = (a) => a.map((label, i) => ({ label, more: i < a.length - 1 }));
+    const img = (src, alt, pos) => ({ hasImg: true, hasFlow: false, img: src, alt, pos: pos || 'center', flow: [], bg: 'radial-gradient(70% 90% at 50% 100%, rgba(141,182,255,0.6), #1D2230 80%)', fg: '#F2F3F5' });
+    const diag = (steps) => ({ hasImg: false, hasFlow: true, img: '', alt: '', pos: 'center', flow: flow(steps), bg: '#0E0F12', fg: '#F2F3F5' });
+    const media = {
+      REPD: img('img/repd_dash.jpg', 'REPD dashboard with session stats and recent workouts', 'left top'),
+      PlanWise: img('img/planwise_popup.jpg', 'PlanWise popup detecting a coffee plan in a chat message', 'center'),
+      'Face-ID Door': diag(['IP camera', 'RTSP · mediamtx', 'CodeProject.AI', 'GPIO signal']),
+      'Internship Tracker': img('img/tracker_landing.jpg', 'Internship Tracker landing page: Stop losing track of your applications', 'center top'),
+      'Smart Library': diag(['RFID tag', 'Reader', 'Raspberry Pi', 'Python + Docker'])
+    };
+    const base = [
+        { year: '2025', kind: 'Web app', name: 'REPD', desc: 'Gym tracker with an AI coach on Llama 3.3. Logging, progression and real answers about plateaus.', stack: 'React · FastAPI · Supabase · Groq', href: 'https://repd-sigma.vercel.app' },
+        { year: '2025', kind: 'Chrome extension', name: 'PlanWise', desc: 'Detects plans and times as you type and suggests calendar events. Co-founded.', stack: 'JS · Node · Supabase', href: 'https://github.com/shaaaaneeee/Calendar' },
+        { year: '2025', kind: 'IoT', name: 'Face-ID Door', desc: 'Low-latency facial recognition over a 5G RTSP stream, with the door signal sent over SSH.', stack: 'OpenCV · ffmpeg · mediamtx', href: '#l-work' },
+        { year: '2024', kind: 'Web app', name: 'Internship Tracker', desc: 'Multi-user application pipeline with JWT auth and a live stats dashboard.', stack: 'React · FastAPI · Postgres', href: 'https://internship-tracker-shane.vercel.app' },
+        { year: '2024', kind: 'Hardware', name: 'Smart Library', desc: 'RFID borrowing and returns on a Raspberry Pi, containerised on Linux.', stack: 'Python · Docker · RFID', href: 'https://github.com/shaaaaneeee/Library-system' }
+    ];
+    return {
+      accent: this.props.accent ?? '#8DB6FF',
+      projects: base.map((p) => ({ ...p, ...media[p.name] }))
+    };
+  }
+}
+(function () {
+  function get(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, scope);
+  }
+  function interp(str, scope) {
+    var m = str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/);
+    if (m) return get(m[1], scope);
+    return str.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, p) { var v = get(p, scope); return v == null ? '' : v; });
+  }
+  function walk(node, scope) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+      if (child.nodeType === 3) { if (child.data.indexOf('{{') > -1) child.data = String(interp(child.data, scope)); return; }
+      if (child.nodeType !== 1) return;
+      var tag = child.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        var list = interp(child.getAttribute('list'), scope) || [];
+        var as = child.getAttribute('as');
+        var frag = document.createDocumentFragment();
+        list.forEach(function (item, i) {
+          var wrap = document.createElement('div');
+          Array.prototype.forEach.call(child.childNodes, function (c) { wrap.appendChild(c.cloneNode(true)); });
+          var s = Object.assign({}, scope, { $index: i }); s[as] = item;
+          walk(wrap, s);
+          while (wrap.firstChild) frag.appendChild(wrap.firstChild);
+        });
+        child.replaceWith(frag); return;
+      }
+      if (tag === 'sc-if') {
+        if (interp(child.getAttribute('value'), scope)) {
+          walk(child, scope);
+          var f = document.createDocumentFragment();
+          while (child.firstChild) f.appendChild(child.firstChild);
+          child.replaceWith(f);
+        } else child.remove();
+        return;
+      }
+      Array.prototype.slice.call(child.attributes).forEach(function (a) {
+        if (a.value.indexOf('{{') > -1) child.setAttribute(a.name, String(interp(a.value, scope)));
+      });
+      walk(child, scope);
+    });
+  }
+  var vals = new Component({}).renderVals();
+  var content = document.getElementById('tpl').content.cloneNode(true);
+  walk(content, vals);
+  document.getElementById('root').appendChild(content);
+})();
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>window.__PORTRAIT = {"cols": 140, "rows": 78, "d": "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"};</script>
+<script>
+window.__MOTION = {
+  scrollOffset: 88,
+  topId: 'l-top',
+  hero: 'h1',
+  bigType: 'footer > a',
+  highlight: '#l-about p',
+  reveal: '#l-work > div:first-child, #l-about > div, footer > span',
+  marquee: '.l-track',
+  roll: '.lg-link, footer span a',
+  magnetic: '.l-cta',
+  cursor: 'a.l-card',
+  extra: function (m) {
+    // Theme: the light hero panel shrinks into a rounded card over the dark gradient, then scrolls away.
+    // Name and portrait stay on the light card, so they never change colour; the nav flips as the card's edge passes under it.
+    var root = document.documentElement, hero = document.getElementById('l-top');
+    if (hero) {
+      gsap.fromTo(hero, { clipPath: 'inset(0% 0% 0% 0% round 0px)' },
+        { clipPath: 'inset(0% 2.4% 0% 2.4% round 44px)', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '40% top', scrub: true } });
+      gsap.to(hero, { scale: 0.965, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: hero, start: '25% top', end: 'bottom top', scrub: true } });
+      ScrollTrigger.create({ trigger: hero, start: 'bottom 44px', onEnter: function () { root.classList.add('is-dark'); }, onLeaveBack: function () { root.classList.remove('is-dark'); } });
+    }
+    gsap.to('.l-port', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '#l-top', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#l-top h1', { yPercent: -40, ease: 'none', scrollTrigger: { trigger: '#l-top', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Binary-digit portrait: assembles on load, scrambles to blue under the cursor, idles with a slow flicker.
+    (function () {
+      var cv = document.querySelector('.l-bin'), img = document.querySelector('.l-port-img');
+      if (!cv) return;
+      var P = window.__PORTRAIT, raw = atob(P.d), N = P.cols * P.rows, val = new Uint8Array(N);
+      for (var i = 0; i < N; i++) val[i] = raw.charCodeAt(i);
+      var bits = new Uint8Array(N), thr = new Float32Array(N);
+      for (i = 0; i < N; i++) { bits[i] = Math.random() < 0.5 ? 1 : 0; thr[i] = Math.random() * 0.7 + (Math.floor(i / P.cols) / P.rows) * 0.3; }
+      var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), cw = 0, ch = 0, W = 0, H = 0;
+      var st = { p: 0 }, mx = -1e4, my = -1e4, R = 90, visible = true, last = 0;
+      function size() {
+        var r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cw = W / P.cols; ch = H / P.rows;
+        ctx.font = '600 ' + (ch * 0.92).toFixed(2) + 'px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textBaseline = 'top';
+      }
+      size(); window.addEventListener('resize', size);
+      if (document.fonts) document.fonts.ready.then(size);
+      if (img) img.style.visibility = 'hidden';
+      gsap.to(st, { p: 1, duration: 2.4, ease: 'power2.out', delay: 0.2 });
+      window.addEventListener('mousemove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+      document.addEventListener('mouseleave', function () { mx = my = -1e4; });
+      ScrollTrigger.create({ trigger: '#l-top', start: 'top bottom', end: 'bottom top', onToggle: function (s) { visible = s.isActive; } });
+      function draw(now) {
+        requestAnimationFrame(draw);
+        if (!visible || document.hidden || window.__lsScrolling || now - last < 33) return;
+        last = now;
+        ctx.clearRect(0, 0, W, H);
+        var p = st.p, accent = [];
+        for (var k = 0; k < 40; k++) { var j = (Math.random() * N) | 0; bits[j] ^= 1; }
+        var dark = false;
+        ctx.fillStyle = dark ? '#E6E9EF' : '#15161A';
+        for (var r = 0; r < P.rows; r++) {
+          for (var c = 0; c < P.cols; c++) {
+            var i = r * P.cols + c, v = val[i];
+            if (!v) continue;
+            var front = p * 1.25 - thr[i];
+            if (front < 0) continue;
+            var x = c * cw, y = r * ch, a = v / 255;
+            var dx = x + cw / 2 - mx, dy = y + ch / 2 - my, d2 = dx * dx + dy * dy;
+            if (front < 0.08 || d2 < R * R) {
+              var f = d2 < R * R ? 1 - Math.sqrt(d2) / R : 1 - front / 0.08;
+              accent.push(x, y, Math.max(a, 0.35 + 0.6 * f));
+              continue;
+            }
+            ctx.globalAlpha = a;
+            ctx.fillText(bits[i] ? '1' : '0', x, y);
+          }
+        }
+        ctx.fillStyle = dark ? '#8DB6FF' : '#2F5BEA';
+        for (var q = 0; q < accent.length; q += 3) {
+          ctx.globalAlpha = accent[q + 2];
+          ctx.fillText(Math.random() < 0.5 ? '1' : '0', accent[q], accent[q + 1]);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    // Liquid gradient background (ported from the flow-gradient reference, recoloured to the scarf blues).
+    (function () {
+      var host = document.querySelector('.l-ambient'); if (!host) return;
+      var cv = document.createElement('canvas');
+      cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+      var gl = cv.getContext('webgl', { antialias: false, alpha: false });
+      if (!gl) return;
+      host.insertBefore(cv, host.firstChild);
+      m.$('.l-blob').forEach(function (b) { b.style.display = 'none'; });
+
+      var vs = 'attribute vec2 p; varying vec2 vUv; void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+      var fs = [
+        'precision highp float;',
+        'uniform float uTime, uSpeed, uIntensity, uGrain, uSize;',
+        'uniform vec2 uRes;',
+        'uniform vec3 uA, uB, uC, uNavy;',
+        'uniform sampler2D uTouch;',
+        'varying vec2 vUv;',
+        'float grain(vec2 uv, float t){ return fract(sin(dot(uv * uRes * 0.5 + t, vec2(12.9898, 78.233))) * 43758.5453) * 2.0 - 1.0; }',
+        'float blob(vec2 uv, vec2 c){ return 1.0 - smoothstep(0.0, uSize, length(uv - c)); }',
+        'vec3 grad(vec2 uv, float t){',
+        '  float s = uSpeed;',
+        '  vec2 c1 = vec2(0.5 + sin(t*s*0.4)*0.4,  0.5 + cos(t*s*0.5)*0.4);',
+        '  vec2 c2 = vec2(0.5 + cos(t*s*0.6)*0.5,  0.5 + sin(t*s*0.45)*0.5);',
+        '  vec2 c3 = vec2(0.5 + sin(t*s*0.35)*0.45,0.5 + cos(t*s*0.55)*0.45);',
+        '  vec2 c4 = vec2(0.5 + cos(t*s*0.5)*0.4,  0.5 + sin(t*s*0.4)*0.4);',
+        '  vec2 c5 = vec2(0.5 + sin(t*s*0.7)*0.35, 0.5 + cos(t*s*0.6)*0.35);',
+        '  vec2 c6 = vec2(0.5 + cos(t*s*0.45)*0.5, 0.5 + sin(t*s*0.65)*0.5);',
+        '  vec3 col = vec3(0.0);',
+        '  col += uA    * blob(uv,c1) * (0.55 + 0.45*sin(t*s))      * 0.5;',
+        '  col += uNavy * blob(uv,c2) * (0.55 + 0.45*cos(t*s*1.2))  * 1.8;',
+        '  col += uB    * blob(uv,c3) * (0.55 + 0.45*sin(t*s*0.8))  * 0.5;',
+        '  col += uNavy * blob(uv,c4) * (0.55 + 0.45*cos(t*s*1.3))  * 1.8;',
+        '  col += uC    * blob(uv,c5) * (0.55 + 0.45*sin(t*s*1.1))  * 0.5;',
+        '  col += uNavy * blob(uv,c6) * (0.55 + 0.45*cos(t*s*0.9))  * 1.8;',
+        '  col = clamp(col, 0.0, 1.0) * uIntensity;',
+        '  float lum = dot(col, vec3(0.299, 0.587, 0.114));',
+        '  col = mix(vec3(lum), col, 1.35);',
+        '  col = pow(max(col, 0.0), vec3(0.92));',
+        '  return mix(uNavy, col, max(length(col) * 1.2, 0.15));',
+        '}',
+        'void main(){',
+        '  vec2 uv = vUv;',
+        '  vec4 tt = texture2D(uTouch, uv);',
+        '  uv.x -= (tt.r * 2.0 - 1.0) * 0.8 * tt.b;',
+        '  uv.y -= (tt.g * 2.0 - 1.0) * 0.8 * tt.b;',
+        '  float d = length(uv - vec2(0.5));',
+        '  uv += vec2(sin(d * 20.0 - uTime * 3.0) * 0.04 * tt.b);',
+        '  vec3 col = grad(uv, uTime) + grain(uv, uTime) * uGrain;',
+        '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
+        '}'
+      ].join('\n');
+      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+      var pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); m.$('.l-blob').forEach(function (b) { b.style.display = ''; }); return; }
+      gl.useProgram(pr);
+      var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var U = function (n) { return gl.getUniformLocation(pr, n); };
+      gl.uniform1f(U('uSpeed'), 0.55); gl.uniform1f(U('uIntensity'), 1.05); gl.uniform1f(U('uGrain'), 0.06); gl.uniform1f(U('uSize'), 0.48);
+      gl.uniform3f(U('uA'), 0.24, 0.42, 0.88);   // scarf blue
+      gl.uniform3f(U('uB'), 0.16, 0.56, 0.70);   // teal
+      gl.uniform3f(U('uC'), 0.55, 0.71, 1.00);   // accent
+      gl.uniform3f(U('uNavy'), 0.035, 0.045, 0.10);
+      var uTime = U('uTime'), uRes = U('uRes');
+
+      // Cursor trail texture (same idea as the reference's TouchTexture).
+      var tc = document.createElement('canvas'); tc.width = tc.height = 64;
+      var tx = tc.getContext('2d'), trail = [], last = null, size = 64, maxAge = 64, radius = 6.4, speed = 1 / 64;
+      function addTouch(x, y) {
+        var force = 0, vx = 0, vy = 0;
+        if (last) { var dx = x - last.x, dy = y - last.y; if (!dx && !dy) return; var dd = Math.sqrt(dx * dx + dy * dy); vx = dx / dd; vy = dy / dd; force = Math.min((dx * dx + dy * dy) * 20000, 2); }
+        last = { x: x, y: y }; trail.push({ x: x, y: y, age: 0, force: force, vx: vx, vy: vy });
+      }
+      function drawTouch() {
+        tx.fillStyle = 'black'; tx.fillRect(0, 0, 64, 64);
+        for (var i = trail.length - 1; i >= 0; i--) {
+          var p = trail[i], f = p.force * speed * (1 - p.age / maxAge);
+          p.x += p.vx * f; p.y += p.vy * f; p.age++;
+          if (p.age > maxAge) { trail.splice(i, 1); continue; }
+          var a = p.age < maxAge * 0.3 ? Math.sin((p.age / (maxAge * 0.3)) * Math.PI / 2) : (function () { var t = 1 - (p.age - maxAge * 0.3) / (maxAge * 0.7); return -t * (t - 2); })();
+          a *= p.force;
+          tx.shadowOffsetX = size * 5; tx.shadowOffsetY = size * 5; tx.shadowBlur = radius;
+          tx.shadowColor = 'rgba(' + ((p.vx + 1) / 2 * 255) + ',' + ((p.vy + 1) / 2 * 255) + ',' + (a * 255) + ',' + (0.2 * a) + ')';
+          tx.beginPath(); tx.fillStyle = 'rgba(255,0,0,1)';
+          tx.arc(p.x * 64 - size * 5, (1 - p.y) * 64 - size * 5, radius, 0, Math.PI * 2); tx.fill();
+        }
+      }
+      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U('uTouch'), 0);
+
+      window.addEventListener('mousemove', function (e) { addTouch(e.clientX / innerWidth, 1 - e.clientY / innerHeight); });
+      window.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) addTouch(t.clientX / innerWidth, 1 - t.clientY / innerHeight); }, { passive: true });
+
+      var dpr = 0.5;
+      function resize() { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uRes, cv.width, cv.height); }
+      resize(); window.addEventListener('resize', resize);
+      var t0 = performance.now(), prev = t0, time = 0;
+      (function frame(now) {
+        var dt = Math.min((now - prev) / 1000, 0.1); prev = now;
+        if (!document.hidden && !window.__lsScrolling) {
+          time += dt; drawTouch();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc);
+          gl.uniform1f(uTime, time);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        requestAnimationFrame(frame);
+      })(t0);
+    })();
+
+    var nav = document.querySelector('.lg-nav'), drop = nav && nav.querySelector('.lg-drop');
+    if (drop) {
+      var links = m.$('.lg-link', nav), active = links[0];
+      var place = function (a, instant) {
+        var x = a.offsetLeft, w = a.offsetWidth;
+        if (instant) { gsap.set(drop, { left: x, width: w }); return; }
+        gsap.to(drop, { left: x, width: w, duration: 0.75, ease: 'elastic.out(1, 0.8)', overwrite: 'auto' });
+        gsap.fromTo(drop, { scaleY: 0.86, scaleX: 1.04 }, { scaleY: 1, scaleX: 1, duration: 0.9, ease: 'elastic.out(1, 0.45)', overwrite: false });
+      };
+      place(active, true);
+      links.forEach(function (a) { a.addEventListener('mouseenter', function () { place(a); }); a.addEventListener('focus', function () { place(a); }); });
+      nav.addEventListener('mouseleave', function () { place(active); });
+      [['#l-top', 0], ['#l-work', 1], ['#l-about', 2]].forEach(function (pair) {
+        var sec = document.querySelector(pair[0]); if (!sec) return;
+        ScrollTrigger.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { if (s.isActive) { active = links[pair[1]]; place(active); } } });
+      });
+      if (document.fonts) document.fonts.ready.then(function () { place(active, true); });
+    }
+
+    if (!m.wide) return;
+    var cards = m.$('a.l-card');
+    cards.forEach(function (c, i) {
+      c.style.position = 'sticky'; c.style.top = (110 + i * 18) + 'px'; c.style.background = '#15171D'; c.style.boxShadow = '0 -30px 60px -30px rgba(0,0,0,0.8)';
+    });
+    cards.forEach(function (c, i) {
+      if (i === cards.length - 1) return;
+      gsap.to(c, { scale: 0.94, transformOrigin: '50% 0%', ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top ' + (110 + (i + 1) * 18) + 'px', scrub: true } });
+    });
+  }
+};
+(function () {
+  var cfg = window.__MOTION || {};
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var root = document.documentElement;
+  root.classList.add('js-motion');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var wide = window.matchMedia('(min-width: 900px)').matches;
+  var $ = function (s, c) { if (!s) return []; try { return Array.prototype.slice.call((c || document).querySelectorAll(s)); } catch (e) { return []; } };
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.ch{display:inline-block;overflow:hidden;vertical-align:top;padding:0 0.02em 0.1em;margin:0 -0.02em -0.1em}' +
+    '.ch-i{display:inline-block;will-change:transform}' +
+    '.wd{display:inline-block;white-space:nowrap}' +
+    '.roll{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.2em;line-height:1.2em}' +
+    '.roll>span{display:block;height:1.2em;line-height:1.2em;transition:transform .45s cubic-bezier(.7,0,.2,1)}' +
+    'a:hover .roll>span,a:focus-visible .roll>span{transform:translateY(-100%)}' +
+    '.cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;display:flex;align-items:center;justify-content:center;font:500 11px/1 system-ui,sans-serif;color:#000;letter-spacing:.02em;transition:width .35s cubic-bezier(.2,.7,0,1),height .35s cubic-bezier(.2,.7,0,1),margin .35s cubic-bezier(.2,.7,0,1)}' +
+    '.cur span{opacity:0;transition:opacity .2s}' +
+    '.cur.is-big{width:58px;height:58px;margin:-29px 0 0 -29px}' +
+    '.cur.is-big span{opacity:1}' +
+    (cfg.css || '');
+  document.head.appendChild(css);
+
+  // Split text into characters, keeping nested elements and line breaks.
+  function splitChars(el) {
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.data.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.className = 'wd';
+            Array.from(part).forEach(function (c) {
+              var o = document.createElement('span'); o.className = 'ch';
+              var i = document.createElement('span'); i.className = 'ch-i'; i.textContent = c;
+              o.appendChild(i); w.appendChild(o);
+            });
+            frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+    return $('.ch-i', el);
+  }
+  function splitWords(el) {
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.data.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var o = document.createElement('span'); o.className = 'ch';
+            var i = document.createElement('span'); i.className = 'ch-i'; i.textContent = part;
+            o.appendChild(i); frag.appendChild(o);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+    return $('.ch-i', el);
+  }
+  window.__split = { chars: splitChars, words: splitWords };
+
+  // Hero: vertical cut reveal of characters on load.
+  $(cfg.hero === undefined ? 'h1' : cfg.hero).forEach(function (el, k) {
+    gsap.from(splitChars(el), { yPercent: 115, rotate: 4, duration: 1.15, ease: 'expo.out', stagger: 0.032, delay: 0.15 + k * 0.12 });
+  });
+
+  // Big type further down: same reveal, started by scroll.
+  $(cfg.bigType || '').forEach(function (el) {
+    gsap.from(splitChars(el), { yPercent: 115, duration: 1, ease: 'expo.out', stagger: 0.025, scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  // Paragraphs that brighten word by word as they scroll through.
+  $(cfg.highlight || '').forEach(function (el) {
+    var w = splitWords(el);
+    $('.ch', el).forEach(function (c) { c.style.overflow = 'visible'; });
+    gsap.fromTo(w, { opacity: 0.22 }, { opacity: 1, ease: 'none', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: true } });
+  });
+
+  // Blocks that rise into place. They stay visible the whole time.
+  $(cfg.reveal || '').forEach(function (el) {
+    gsap.from(el, { y: 70, duration: 1.2, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 94%' } });
+  });
+  $(cfg.stagger || '').forEach(function (group) {
+    gsap.from(group.children, { y: 80, scale: 0.97, duration: 1.2, ease: 'expo.out', stagger: 0.09, clearProps: 'transform', scrollTrigger: { trigger: group, start: 'top 90%' } });
+  });
+
+  // Screenshot windows drift up inside their stage.
+  $('.win').forEach(function (w) {
+    gsap.fromTo(w, { yPercent: 14 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: w.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // Photos with gentle parallax.
+  $(cfg.parallax || '').forEach(function (img) {
+    gsap.set(img, { scale: 1.14 });
+    gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // Letter-roll on text links.
+  $(cfg.roll === undefined ? 'nav a' : cfg.roll).forEach(function (a) {
+    if (a.children.length || !a.textContent.trim()) return;
+    var t = a.textContent;
+    a.innerHTML = '';
+    var r = document.createElement('span'); r.className = 'roll';
+    var s1 = document.createElement('span'); s1.textContent = t;
+    var s2 = document.createElement('span'); s2.textContent = t; s2.setAttribute('aria-hidden', 'true');
+    r.appendChild(s1); r.appendChild(s2); a.appendChild(r);
+  });
+
+  if (fine) {
+    // Magnetic buttons.
+    $(cfg.magnetic || '').forEach(function (b) {
+      var xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' });
+      var yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
+      b.addEventListener('mousemove', function (e) {
+        var r = b.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * 0.35); yTo((e.clientY - r.top - r.height / 2) * 0.35);
+      });
+      b.addEventListener('mouseleave', function () { xTo(0); yTo(0); });
+    });
+    // Cursor that grows into a label over projects.
+    var cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+    var lab = document.createElement('span'); lab.textContent = cfg.cursorLabel || 'Read'; cur.appendChild(lab);
+    document.body.appendChild(cur);
+    var cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
+    var cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    window.addEventListener('mousemove', function (e) { cx(e.clientX); cy(e.clientY); });
+    $(cfg.cursor || '').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cur.classList.add('is-big'); });
+      el.addEventListener('mouseleave', function () { cur.classList.remove('is-big'); });
+    });
+  }
+
+  // Marquee driven by GSAP; it speeds up with scroll velocity.
+  $(cfg.marquee || '').forEach(function (track) {
+    track.style.animation = 'none';
+    var loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 32, repeat: -1 });
+    ScrollTrigger.create({ onUpdate: function (s) {
+      var v = Math.min(Math.abs(s.getVelocity()) / 300, 5);
+      gsap.to(loop, { timeScale: 1 + v, duration: 0.2, overwrite: true });
+      gsap.to(loop, { timeScale: 1, duration: 1.2, delay: 0.2 });
+    } });
+  });
+
+
+  // Smooth scrolling. Lenis smooths the whole page (wheel and link jumps alike) and drives ScrollTrigger,
+  // so every scroll moves the same way. Without Lenis, a GSAP tween is the fallback for link jumps.
+  root.style.scrollBehavior = 'auto';
+  var lenis = null;
+  if (window.Lenis) {
+    var lc = document.createElement('style');
+    lc.textContent = 'html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}';
+    document.head.appendChild(lc);
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+    window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  var sState = { y: 0 }, sTween = null;
+  function stopScroll() { if (sTween) { sTween.kill(); sTween = null; window.__lsScrolling = false; } }
+  if (!lenis) ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stopScroll, { passive: true }); });
+  var easeJump = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || id.indexOf('cs-') === 0) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var off = cfg.scrollOffset || 0;
+    var target = id === (cfg.topId || '') ? 0 : el.getBoundingClientRect().top + window.scrollY - off;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    target = Math.round(Math.max(0, Math.min(target, max)));
+    var dist = Math.abs(target - window.scrollY);
+    if (dist < 2) return;
+    var dur = Math.min(1.8, 1.0 + dist / 3500);
+    window.__lsScrolling = true;
+    if (lenis) {
+      lenis.scrollTo(target, { duration: dur, easing: easeJump, onComplete: function () { window.__lsScrolling = false; } });
+      setTimeout(function () { window.__lsScrolling = false; }, dur * 1000 + 200);
+    } else {
+      stopScroll();
+      sState.y = window.scrollY;
+      sTween = gsap.to(sState, { y: target, duration: dur, ease: easeJump,
+        onUpdate: function () { window.scrollTo(0, sState.y); },
+        onComplete: function () { sTween = null; window.__lsScrolling = false; ScrollTrigger.update(); } });
+    }
+    if (a.blur) a.blur();
+  });
+
+  if (cfg.extra) cfg.extra({ $: $, fine: fine, wide: wide, splitChars: splitChars });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+})();
+
+</script>
+<script>window.__CS_THEME = {"bg": "#0E1015", "ink": "#F2F3F5", "muted": "#A7ABB4", "line": "rgba(255,255,255,0.1)", "accent": "#8DB6FF", "panel": "#151820", "display": "'Instrument Serif', serif", "displayStyle": "italic", "displayWeight": 400, "tracking": "-0.02em", "body": "'Onest', sans-serif", "mono": "'Geist Mono', ui-monospace, monospace", "radius": "999px", "cardRadius": "16px", "cards": "a.l-card", "scrim": "rgba(0,0,0,0.6)"};
+(function () {
+  var T = window.__CS_THEME || {};
+  var STUDIES = {
+    repd: {
+      title: 'REPD', kind: 'Web app', year: '2025',
+      summary: 'A gym tracker that records every set and rep, charts your progression, and has an AI coach you can ask about your training.',
+      role: 'Solo: design, frontend, backend, deployment',
+      stack: ['React', 'FastAPI', 'Supabase', 'Groq API (Llama 3.3 70B)', 'Tailwind', 'Framer Motion'],
+      links: [['Open the app', 'https://repd-sigma.vercel.app'], ['GitHub', 'https://github.com/shaaaaneeee/REPD']],
+      problem: 'Most workout logs are either a notes app or a bloated fitness platform. I wanted something fast enough to use between sets that still answers the real question: am I actually getting stronger?',
+      built: [
+        'Session logging with exercises, sets, reps and muscle-group tags.',
+        'A dashboard with total sessions, sessions this week, total volume and current streak.',
+        'Progress and history views so trends over weeks are visible at a glance.',
+        'An AI coach powered by Llama 3.3 70B through the Groq API, answering questions about your own training.'
+      ],
+      how: [
+        ['Frontend', 'React with Tailwind and Framer Motion for the interface and transitions.'],
+        ['API', 'FastAPI handles sessions, sets and the coach endpoint.'],
+        ['Data and auth', 'Supabase stores each user’s workouts behind their own account.'],
+        ['AI coach', 'Requests go to Llama 3.3 70B on Groq for quick responses.']
+      ],
+      shots: [['img/repd_dash.jpg', 'REPD dashboard with stats, recent sessions and quick actions']]
+    },
+    planwise: {
+      title: 'PlanWise', kind: 'Chrome extension · co-founded', year: '2025',
+      summary: 'Plans you type in chat become events on a calendar you share. PlanWise spots the plan, the time and the people, and asks before adding anything.',
+      role: 'Co-founder and software engineer, building it with a fellow SP engineer',
+      stack: ['JavaScript', 'Chrome Extension APIs', 'Node.js', 'Supabase'],
+      links: [['GitHub', 'https://github.com/shaaaaneeee/Calendar']],
+      problem: '“Dinner with Sam at 7pm Saturday?” gets agreed in a group chat and then lives nowhere. Copying it into a calendar by hand is the step everyone skips.',
+      built: [
+        'Plan, time and note detection that reads what you type in WhatsApp Web, Telegram Web and Gmail.',
+        'A popup that pre-fills the title, date, time, place and people, so confirming takes one click.',
+        'A web dashboard with a month calendar, an upcoming list and categories.',
+        'Groups with RSVPs and comments, plus a task board for planning the details.'
+      ],
+      how: [
+        ['Detection', 'Runs in the extension as you type; you confirm the plan before anything is saved.'],
+        ['Sync', 'Events, groups and tasks are stored in Supabase and shared across members.'],
+        ['Backend', 'Node.js services sit alongside the extension and dashboard.']
+      ],
+      shots: [
+        ['img/planwise_banner.jpg', 'PlanWise banner: plans you type in chat become events on a calendar you share'],
+        ['img/planwise_popup.jpg', 'PlanWise popup detecting a coffee plan in a chat message'],
+        ['img/planwise_month.jpg', 'PlanWise month calendar with upcoming events'],
+        ['img/planwise_groups.jpg', 'PlanWise group event with RSVPs and comments'],
+        ['img/planwise_kanban.jpg', 'PlanWise task board with to-do, in-progress and done columns']
+      ]
+    },
+    tracker: {
+      title: 'Internship Tracker', kind: 'Web app · open source', year: '2024',
+      summary: 'A clean, minimal app to track every internship and job application, so you always know where you stand.',
+      role: 'Solo: full stack and deployment',
+      stack: ['React', 'FastAPI', 'PostgreSQL', 'Supabase', 'Docker', 'Vercel', 'Render'],
+      links: [['Open the app', 'https://internship-tracker-shane.vercel.app'], ['GitHub', 'https://github.com/shaaaaneeee/internship-tracker']],
+      problem: 'Applying to dozens of internships turns into a spreadsheet nobody updates. I wanted a tracker that is quicker to use than the spreadsheet.',
+      built: [
+        'Accounts with JWT authentication; every account only ever sees its own applications.',
+        'A live stats row (total, interviews, offers, rejected) and a status breakdown chart.',
+        'Instant search and filtering by company, role or status.',
+        'Dark mode that remembers your preference.'
+      ],
+      how: [
+        ['Frontend', 'React, deployed on Vercel.'],
+        ['Backend', 'FastAPI in Docker, deployed on Render.'],
+        ['Data', 'PostgreSQL via Supabase, scoped per user.']
+      ],
+      shots: [
+        ['img/tracker_landing.jpg', 'Internship Tracker landing page'],
+        ['img/tracker_dark.jpg', 'Internship Tracker dashboard in dark mode with stats and status breakdown']
+      ]
+    },
+    faceid: {
+      title: 'Face-ID Door Access', kind: '5G & AIoT module project', year: '2025',
+      summary: 'A door access system that recognises registered faces from a live camera stream sent over 5G, then signals the door through the Pi’s GPIO.',
+      role: 'Built the streaming pipeline, recognition flow and GPIO control',
+      stack: ['mediamtx', 'ffmpeg', 'OpenCV', 'CodeProject.AI', 'SSH', 'GPIO'],
+      links: [],
+      problem: 'Face recognition on a live stream is only useful if it is fast. Every stage between the camera and the decision adds delay.',
+      built: [
+        'A full RTSP streaming pipeline using mediamtx and ffmpeg, tuned for low latency.',
+        'Recognition with OpenCV and CodeProject.AI on the incoming stream.',
+        'Face registration over the same RTSP stream used for recognition, so enrolment needs no separate setup.',
+        'Door-access signalling through GPIO LED control over SSH.'
+      ],
+      how: [
+        ['Capture', 'Camera feed published as RTSP through mediamtx.'],
+        ['Transport', 'Stream carried over 5G and handled with ffmpeg.'],
+        ['Recognise', 'OpenCV frames passed to CodeProject.AI for face matching.'],
+        ['Act', 'A match triggers the GPIO LED over SSH.']
+      ],
+      flow: ['IP camera', 'RTSP · mediamtx', 'CodeProject.AI', 'GPIO signal'],
+      shots: []
+    },
+    library: {
+      title: 'Smart Library', kind: 'Hardware + software', year: '2024',
+      summary: 'Library management on a Raspberry Pi: scan a book’s RFID tag to identify it, borrow it and return it.',
+      role: 'Hardware integration and software',
+      stack: ['Raspberry Pi', 'Python', 'RFID', 'Docker', 'Linux'],
+      links: [['GitHub', 'https://github.com/shaaaaneeee/Library-system']],
+      problem: 'Manual borrowing records are slow and easy to get wrong. RFID makes identifying a book a single tap.',
+      built: [
+        'Automated book identification from RFID tags.',
+        'Borrowing and return tracking.',
+        'Containerised with Docker and deployed on Linux.'
+      ],
+      how: [
+        ['Hardware', 'RFID reader wired to a Raspberry Pi.'],
+        ['Software', 'Python service handling scans, borrowing and returns.'],
+        ['Deploy', 'Docker on Linux.']
+      ],
+      flow: ['RFID tag', 'Reader', 'Raspberry Pi', 'Python in Docker'],
+      shots: []
+    }
+  };
+  var ORDER = ['repd', 'planwise', 'tracker', 'faceid', 'library'];
+  function keyFor(text) {
+    if (/REPD/i.test(text)) return 'repd';
+    if (/PlanWise|Group plans|Calendar/i.test(text)) return 'planwise';
+    if (/Tracker/i.test(text)) return 'tracker';
+    if (/Face-ID/i.test(text)) return 'faceid';
+    if (/Library/i.test(text)) return 'library';
+    return null;
+  }
+
+  var css = document.createElement('style');
+  css.textContent = [
+    '.cs{position:fixed;inset:0;z-index:200;display:none;background:' + (T.scrim || 'rgba(0,0,0,0.45)') + '}',
+    '.cs.is-open{display:block}',
+    '.cs-sheet{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;background:' + T.bg + ';color:' + T.ink + ';font-family:' + T.body + ';-webkit-overflow-scrolling:touch}',
+    '.cs-in{max-width:1120px;margin:0 auto;padding-block:calc(28px + env(safe-area-inset-top,0px)) 96px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}',
+    '.cs-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;background:' + T.bg + '}',
+    '.cs-btn{appearance:none;border:1px solid ' + T.line + ';background:transparent;color:' + T.ink + ';font:500 14px/1 ' + T.body + ';min-height:44px;padding:0 18px;border-radius:' + (T.radius || '999px') + ';cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}',
+    '.cs-btn:hover{border-color:' + T.accent + ';color:' + T.accent + '}',
+    '.cs-btn:focus-visible,.cs a:focus-visible{outline:2px solid ' + T.accent + ';outline-offset:2px}',
+    '.cs-kick{font:500 12px/1.4 ' + T.mono + ';letter-spacing:.06em;text-transform:uppercase;color:' + T.muted + '}',
+    '.cs h2{margin:28px 0 20px;font-family:' + T.display + ';font-weight:' + (T.displayWeight || 500) + ';font-style:' + (T.displayStyle || 'normal') + ';font-size:clamp(48px,9vw,128px);line-height:.92;letter-spacing:' + (T.tracking || '-0.04em') + ';text-wrap:balance}',
+    '.cs-sum{margin:0;max-width:40ch;font-size:clamp(20px,2.2vw,28px);line-height:1.3;letter-spacing:-0.01em}',
+    '.cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:48px 0;padding:24px 0;border-top:1px solid ' + T.line + ';border-bottom:1px solid ' + T.line + '}',
+    '.cs-meta dt{font:500 12px/1.4 ' + T.mono + ';letter-spacing:.06em;text-transform:uppercase;color:' + T.muted + ';margin-bottom:8px}',
+    '.cs-meta dd{margin:0;font-size:15px;line-height:1.5}',
+    '.cs-chips{display:flex;flex-wrap:wrap;gap:6px}',
+    '.cs-chip{padding:5px 10px;border-radius:999px;border:1px solid ' + T.line + ';font-size:13px}',
+    '.cs-links{display:flex;flex-wrap:wrap;gap:8px}',
+    '.cs-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:0 0 64px}',
+    '.cs-shot{margin:0;border-radius:12px;overflow:hidden;background:#0F0F10;box-shadow:0 24px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}',
+    '.cs-shot:first-child{grid-column:1/-1}',
+    '.cs-shot .dots{display:flex;gap:5px;padding:8px 10px;background:#1D1D20}',
+    '.cs-shot .dots i{width:7px;height:7px;border-radius:50%;display:block}',
+    '.cs-shot img{display:block;width:100%;height:auto}',
+    '.cs-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 64px;padding:56px 24px;border-radius:16px;background:' + T.panel + ';border:1px solid ' + T.line + '}',
+    '.cs-flow span{padding:14px 18px;border:1px solid ' + T.line + ';border-radius:10px;font:500 13px/1 ' + T.mono + ';background:' + T.bg + '}',
+    '.cs-flow b{color:' + T.accent + ';font-weight:400}',
+    '.cs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;margin-bottom:64px}',
+    '.cs h3{margin:0 0 16px;font:500 12px/1.4 ' + T.mono + ';letter-spacing:.06em;text-transform:uppercase;color:' + T.muted + '}',
+    '.cs p.cs-body{margin:0;max-width:62ch;font-size:17px;line-height:1.6}',
+    '.cs ul.cs-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}',
+    '.cs ul.cs-list li{padding:14px 0;border-top:1px solid ' + T.line + ';font-size:16px;line-height:1.5}',
+    '.cs-how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:72px}',
+    '.cs-how div{padding:20px;border-radius:' + (T.cardRadius || '12px') + ';background:' + T.panel + ';border:1px solid ' + T.line + '}',
+    '.cs-how strong{display:block;margin-bottom:8px;font-weight:600}',
+    '.cs-how span{font-size:15px;line-height:1.5;color:' + T.muted + '}',
+    '.cs-next{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:32px;border-top:1px solid ' + T.line + ';text-decoration:none;color:' + T.ink + '}',
+    '.cs-next span:last-child{font-family:' + T.display + ';font-style:' + (T.displayStyle || 'normal') + ';font-size:clamp(36px,6vw,80px);line-height:1;letter-spacing:' + (T.tracking || '-0.04em') + '}',
+    '.cs-next:hover span:last-child{color:' + T.accent + '}'
+  ].join('');
+  document.head.appendChild(css);
+
+  var wrap = document.createElement('div');
+  wrap.className = 'cs'; wrap.setAttribute('data-lenis-prevent', ''); wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Project case study');
+  var sheet = document.createElement('div'); sheet.className = 'cs-sheet'; wrap.appendChild(sheet);
+  document.body.appendChild(wrap);
+  var lastFocus = null, current = null;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render(key) {
+    var s = STUDIES[key], i = ORDER.indexOf(key), nk = ORDER[(i + 1) % ORDER.length], n = STUDIES[nk];
+    var h = '<div class="cs-in">';
+    h += '<div class="cs-bar"><button type="button" class="cs-btn cs-close" aria-label="Close case study">← Back</button><span class="cs-kick">' + esc(s.kind) + ' · ' + esc(s.year) + '</span></div>';
+    h += '<h2>' + esc(s.title) + '</h2><p class="cs-sum">' + esc(s.summary) + '</p>';
+    h += '<dl class="cs-meta"><div><dt>Role</dt><dd>' + esc(s.role) + '</dd></div><div><dt>Stack</dt><dd class="cs-chips">' +
+      s.stack.map(function (t) { return '<span class="cs-chip">' + esc(t) + '</span>'; }).join('') + '</dd></div>';
+    if (s.links.length) h += '<div><dt>Links</dt><dd class="cs-links">' + s.links.map(function (l) { return '<a class="cs-btn" href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('') + '</dd></div>';
+    h += '</dl>';
+    if (s.shots.length) {
+      h += '<div class="cs-shots">' + s.shots.map(function (sh) {
+        return '<figure class="cs-shot"><span class="dots"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></span><img src="' + sh[0] + '" alt="' + esc(sh[1]) + '" loading="lazy"></figure>';
+      }).join('') + '</div>';
+    } else if (s.flow) {
+      h += '<div class="cs-flow" role="img" aria-label="' + esc(s.flow.join(' to ')) + '">' + s.flow.map(function (f, k) { return '<span>' + esc(f) + '</span>' + (k < s.flow.length - 1 ? '<b aria-hidden="true">→</b>' : ''); }).join('') + '</div>';
+    }
+    h += '<div class="cs-cols"><div><h3>The problem</h3><p class="cs-body">' + esc(s.problem) + '</p></div><div><h3>What I built</h3><ul class="cs-list">' +
+      s.built.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div></div>';
+    h += '<h3>How it works</h3><div class="cs-how">' + s.how.map(function (x) { return '<div><strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
+    h += '<a class="cs-next" href="#cs-' + nk + '" data-cs-next="' + nk + '"><span class="cs-kick">Next project</span><span>' + esc(n.title) + ' →</span></a>';
+    h += '</div>';
+    sheet.innerHTML = h;
+    sheet.scrollTop = 0;
+    sheet.querySelector('.cs-close').addEventListener('click', function () { close(true); });
+    sheet.querySelector('[data-cs-next]').addEventListener('click', function (e) { e.preventDefault(); open(nk, true); });
+  }
+  function open(key, push) {
+    if (!STUDIES[key]) return;
+    var wasOpen = !!current; current = key;
+    if (!wasOpen) lastFocus = document.activeElement;
+    render(key);
+    wrap.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
+    if (window.__lenis) window.__lenis.stop();
+    if (push) { try { history.replaceState(null, '', '#cs-' + key); } catch (e) { location.hash = 'cs-' + key; } }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.gsap && !reduce) {
+      if (!wasOpen) gsap.fromTo(sheet, { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: 'expo.out' });
+      gsap.from(sheet.querySelectorAll('h2, .cs-sum, .cs-meta, .cs-shots, .cs-flow'), { y: 40, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: wasOpen ? 0 : 0.15, clearProps: 'transform' });
+    }
+    sheet.querySelector('.cs-close').focus({ preventScroll: true });
+  }
+  function close(clearHash) {
+    if (!current) return;
+    current = null;
+    var done = function () { wrap.classList.remove('is-open'); document.documentElement.style.overflow = ''; if (window.__lenis) window.__lenis.start(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); };
+    if (clearHash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
+    if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.to(sheet, { yPercent: 100, duration: 0.55, ease: 'expo.in', onComplete: done });
+    else done();
+  }
+  wrap.addEventListener('click', function (e) { if (e.target === wrap) close(true); });
+  document.addEventListener('keydown', function (e) {
+    if (!current) return;
+    if (e.key === 'Escape') close(true);
+    if (e.key === 'Tab') {
+      var f = sheet.querySelectorAll('a[href], button');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  function fromHash() { var m = /^#cs-([a-z]+)$/.exec(location.hash); if (m && STUDIES[m[1]]) open(m[1], false); else if (current) close(false); }
+  window.addEventListener('hashchange', fromHash);
+
+  // Wire project cards: clicking opens the case study; the live link moves inside the sheet.
+  Array.prototype.forEach.call(document.querySelectorAll(T.cards || 'a'), function (a) {
+    var key = keyFor(a.textContent || '');
+    if (!key) return;
+    a.setAttribute('href', '#cs-' + key);
+    a.setAttribute('aria-label', 'Read the ' + STUDIES[key].title + ' case study');
+    a.removeAttribute('target');
+    a.addEventListener('click', function (e) { e.preventDefault(); open(key, true); });
+  });
+  fromHash();
+})();
+
+// Email links can't open from inside the page frame (the browser blocks it), so they copy the address instead.
+(function () {
+  var T = window.__CS_THEME || {};
+  var toast = document.createElement('div');
+  toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  toast.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:300;opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;font:500 14px/1.3 ' + (T.body || 'system-ui, sans-serif') + ';background:' + (T.ink || '#111') + ';color:' + (T.bg || '#fff') + ';box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:opacity .3s, transform .3s;max-width:calc(100vw - 40px);text-align:center';
+  document.body.appendChild(toast);
+  var timer;
+  function show(msg) {
+    toast.textContent = msg; toast.style.opacity = '1'; toast.style.transform = 'translate(-50%,0)';
+    clearTimeout(timer); timer = setTimeout(function () { toast.style.opacity = '0'; toast.style.transform = 'translate(-50%,20px)'; }, 2600);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    e.preventDefault();
+    var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    var ok = function () { show('Email copied: ' + addr); };
+    var fail = function () { show('Email: ' + addr); };
+    try { navigator.clipboard.writeText(addr).then(ok, fail); } catch (err) { fail(); }
+  }, true);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="mailto:"]'), function (a) {
+    if (!a.getAttribute('title')) a.setAttribute('title', 'Copy email address');
+  });
+})();
+
+</script>
+
+</body></html>
