@@ -1,6 +1,6 @@
-"""Rebuild public/index.html from the sources in this folder. Run: python3 src/build.py"""
+"""Rebuild public/index.html from the sources in this folder. Run: python3 sites/final/build.py"""
 import json, os, shutil, sys
-S = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(S, '..', 'public')
+S = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(S, '..', '..', 'public', 'drafts', 'final')
 sys.path.insert(0, S)
 from cs_themes import THEMES
 os.makedirs(OUT + '/img', exist_ok=True)
@@ -15,4 +15,4 @@ html = ('<!doctype html>\n' + r('src.html')
   + '<script>\n' + r('config.js') + '\n' + r('motion.js') + '\n</script>\n'
   + f'<script>window.__CS_THEME = {json.dumps(theme)};\n' + r('casestudy.js') + '\n</script>\n')
 open(OUT + '/index.html', 'w', encoding='utf-8').write(html)
-print('built public/index.html', len(html), 'bytes')
+print('built public/drafts/final/index.html', len(html), 'bytes')
